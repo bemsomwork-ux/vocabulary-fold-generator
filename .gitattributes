@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+*.ttf binary
+libs/** linguist-vendored=true
+batches-data.js linguist-generated=true
+batches-seed.js linguist-generated=true

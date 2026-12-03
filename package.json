@@ -1,0 +1,11 @@
+{
+  "name": "vocabulary-fold-generator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Five-column printable vocabulary worksheets with Excel import, PDF export and direct printing.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/core.test.cjs tests/renderer.test.cjs tests/batches.test.cjs tests/build-offline.test.cjs",
+    "build:offline": "node scripts/build-offline.cjs"
+  }
+}

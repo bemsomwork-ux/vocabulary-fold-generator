@@ -1,0 +1,11 @@
+const fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'..'),out=path.join(root,'dist');
+let html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+html=html.replace('<link rel="stylesheet" href="styles.css">','<style>'+fs.readFileSync(path.join(root,'styles.css'),'utf8')+'</style>');
+const scripts=[];
+html=html.replace(/<script defer src="([^"]+)"><\/script>/g,(_,file)=>{scripts.push('<script>\n'+fs.readFileSync(path.join(root,file),'utf8').replace(/<\/script/gi,'<\\/script')+'\n<'+ '/script>');return '';});
+const licenseFiles=['LICENSE','THIRD_PARTY_NOTICES.md','libs/LICENSE-SheetJS.txt','libs/LICENSE-jsPDF.txt','libs/LICENSE-opentype.txt','libs/LICENSE-ipa-dict.txt','libs/OFL-NotoSans.txt','libs/OFL-NotoSansSC.txt'];
+const licenses=JSON.stringify(Object.fromEntries(licenseFiles.map(file=>[file,fs.readFileSync(path.join(root,file),'utf8')]))).replace(/</g,'\\u003c');
+const notices='<script type="application/json" id="third-party-licenses">'+licenses+'<'+ '/script>';
+html=html.replace('</body>',()=>scripts.join('\n')+'\n'+notices+'\n</body>');
+fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'vocabulary-fold-generator.html'),html);console.log('Built dist/vocabulary-fold-generator.html');
